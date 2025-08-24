@@ -9,7 +9,7 @@ import { Textarea } from "./components/ui/textarea";
 import { Badge } from "./components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from "./components/ui/dialog";
-import { toast } from "./components/ui/use-toast";
+import { toast } from "./hooks/use-toast";
 import { Toaster } from "./components/ui/toaster";
 import { Upload, DollarSign, ArrowUpCircle, ArrowDownCircle, Settings, Users } from "lucide-react";
 import "./App.css";
