@@ -103,6 +103,11 @@ const DepositPage = () => {
   const [receipt, setReceipt] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  const validateIban = (iban) => {
+    const cleanIban = iban.replace(/\s/g, '').toUpperCase();
+    return /^TR\d{2}\d{5}\d{17}$/.test(cleanIban) && cleanIban.length === 26;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
