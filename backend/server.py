@@ -525,16 +525,4 @@ logger = logging.getLogger(__name__)
 async def shutdown_db_client():
     client.close()
 
-# Create missing request models
-class DepositRequest(BaseModel):
-    name: str
-    email: str
-    phone: str
-    iban: str
-    amount: float
-    description: Optional[str] = None
-
-class WithdrawRequest(BaseModel):
-    email: str
-    amount: float
-    description: Optional[str] = None
+# Create missing request models - moved to top
