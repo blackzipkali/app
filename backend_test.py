@@ -15,13 +15,13 @@ class BankingAPITester:
     def run_test(self, name, method, endpoint, expected_status, data=None, files=None, headers=None):
         """Run a single API test"""
         url = f"{self.api_url}/{endpoint}" if endpoint else self.api_url
-        default_headers = {'Content-Type': 'application/json'}
+        request_headers = {}
         if headers:
-            default_headers.update(headers)
+            request_headers.update(headers)
         
-        # Remove Content-Type for multipart requests
-        if files:
-            default_headers.pop('Content-Type', None)
+        # Don't set Content-Type for multipart requests, let requests handle it
+        if not files and method in ['POST', 'PUT']:
+            request_headers['Content-Type'] = 'application/json'
 
         self.tests_run += 1
         print(f"\n🔍 Testing {name}...")
@@ -29,14 +29,15 @@ class BankingAPITester:
         
         try:
             if method == 'GET':
-                response = requests.get(url, headers=default_headers)
+                response = requests.get(url, headers=request_headers)
             elif method == 'POST':
                 if files:
+                    # For multipart form data, don't set Content-Type header
                     response = requests.post(url, data=data, files=files)
                 else:
-                    response = requests.post(url, json=data, headers=default_headers)
+                    response = requests.post(url, json=data, headers=request_headers)
             elif method == 'PUT':
-                response = requests.put(url, json=data, headers=default_headers)
+                response = requests.put(url, json=data, headers=request_headers)
 
             success = response.status_code == expected_status
             if success:
