@@ -113,7 +113,8 @@ class BankingAPITester:
             "POST", 
             "deposit", 
             400, 
-            data=data
+            data=data,
+            files={}  # Empty files dict to trigger multipart form data
         )
 
     def test_deposit_negative_amount(self):
