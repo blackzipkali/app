@@ -121,7 +121,7 @@ class BankingAPITester:
             'name': 'Test Kullanıcı',
             'email': 'test3@example.com',
             'phone': '+905551234567',
-            'iban': 'TR1234567890123456789012345',
+            'iban': 'TR330006100519786457841326',
             'amount': '-100',  # Negative amount
             'description': 'Test yatırım işlemi'
         }
