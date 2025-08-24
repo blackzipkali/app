@@ -98,6 +98,20 @@ class TransactionModel(BaseModel):
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     processed_at: Optional[datetime] = None
 
+# Request Models
+class DepositRequest(BaseModel):
+    name: str
+    email: str
+    phone: str
+    iban: str
+    amount: float
+    description: Optional[str] = None
+
+class WithdrawRequest(BaseModel):
+    email: str
+    amount: float
+    description: Optional[str] = None
+
 class TransactionUpdate(BaseModel):
     status: str
     admin_notes: Optional[str] = None
