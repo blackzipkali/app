@@ -75,7 +75,7 @@ class BankingAPITester:
             'name': 'Test Kullanıcı',
             'email': 'test@example.com',
             'phone': '+905551234567',
-            'iban': 'TR1234567890123456789012345',  # Valid Turkish IBAN format
+            'iban': 'TR330006100519786457841326',  # Valid Turkish IBAN format (26 chars: TR + 2 + 5 + 16)
             'amount': '1000.50',
             'description': 'Test yatırım işlemi'
         }
