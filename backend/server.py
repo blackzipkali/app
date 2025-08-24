@@ -84,8 +84,8 @@ class TransactionUpdate(BaseModel):
 def validate_iban(iban: str) -> bool:
     """Validate Turkish IBAN"""
     iban = iban.replace(' ', '').upper()
-    # Turkish IBAN format: TR + 2 check digits + 5 bank code + 16 account number
-    return bool(re.match(r'^TR\d{2}\d{5}\d{16}$', iban))
+    # Turkish IBAN format: TR + 2 check digits + 5 bank code + 16 account number = 26 characters total
+    return bool(re.match(r'^TR\d{2}\d{5}\d{17}$', iban)) and len(iban) == 26
 
 def send_mock_sms(to: str, message: str):
     """Mock SMS sending function"""
