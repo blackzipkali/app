@@ -110,6 +110,17 @@ const DepositPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Client-side IBAN validation
+    if (!validateIban(formData.iban)) {
+      toast({
+        title: "Hata!",
+        description: "Lütfen geçerli bir Türk IBAN'ı girin (26 karakter, TR ile başlamalı)",
+        className: "bg-red-50 border-red-200 text-red-800",
+      });
+      return;
+    }
+    
     setLoading(true);
 
     try {
